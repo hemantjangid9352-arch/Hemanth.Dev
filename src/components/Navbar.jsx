@@ -13,17 +13,16 @@ const NAV_LINKS = [
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Brand name ko "." se split karke ".dev" ko orange color dene ke liye
   const [brandName, brandExt] = PROFILE.brand.split(".");
 
   return (
     <motion.header
       initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5 }}
+      transition={{ duration: 0.4 }}
       className="fixed top-0 inset-x-0 z-50 px-4 pt-3"
     >
-      <div className="max-w-6xl mx-auto rounded-2xl border border-zinc-200/80 bg-[#FAF9F6]/85 backdrop-blur-lg shadow-sm">
+      <div className="max-w-6xl mx-auto rounded-2xl border border-zinc-200/80 bg-[#FAF9F6]/90 backdrop-blur-md shadow-sm">
         <div className="px-5 h-16 flex items-center justify-between">
           {/* Logo - Hemanth.dev Orange Style */}
           <a
@@ -59,24 +58,24 @@ export default function Navbar() {
               Hire Me
             </a>
 
-            {/* Animated Hamburger Button */}
+            {/* Fast Animated Hamburger Button */}
             <button
-              onClick={() => setMenuOpen(!menuOpen)}
+              onClick={() => setMenuOpen((prev) => !prev)}
               aria-label="Toggle Menu"
-              className="md:hidden w-10 h-10 rounded-xl border border-zinc-200 flex flex-col items-center justify-center gap-1.5 hover:bg-zinc-100 transition"
+              className="md:hidden w-10 h-10 rounded-xl border border-zinc-200 flex flex-col items-center justify-center gap-1.5 hover:bg-zinc-100 transition-colors active:scale-95"
             >
               <span
-                className={`block h-0.5 w-5 bg-zinc-900 rounded-full transition-all duration-300 ${
+                className={`block h-0.5 w-5 bg-zinc-900 rounded-full transition-transform duration-150 ${
                   menuOpen ? "rotate-45 translate-y-2" : ""
                 }`}
               />
               <span
-                className={`block h-0.5 w-5 bg-zinc-900 rounded-full transition-all duration-300 ${
-                  menuOpen ? "opacity-0 scale-x-0" : ""
+                className={`block h-0.5 w-5 bg-zinc-900 rounded-full transition-opacity duration-150 ${
+                  menuOpen ? "opacity-0" : "opacity-100"
                 }`}
               />
               <span
-                className={`block h-0.5 w-5 bg-zinc-900 rounded-full transition-all duration-300 ${
+                className={`block h-0.5 w-5 bg-zinc-900 rounded-full transition-transform duration-150 ${
                   menuOpen ? "-rotate-45 -translate-y-2" : ""
                 }`}
               />
@@ -84,15 +83,15 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Mobile Drawer */}
+        {/* Fast Mobile Drawer (No height reflow lag) */}
         <AnimatePresence>
           {menuOpen && (
             <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.25 }}
-              className="md:hidden overflow-hidden border-t border-zinc-200/80"
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.15, ease: "easeOut" }}
+              className="md:hidden border-t border-zinc-200/80"
             >
               <div className="p-4 flex flex-col gap-1.5">
                 {NAV_LINKS.map((link) => (
@@ -100,7 +99,7 @@ export default function Navbar() {
                     key={link.name}
                     href={link.href}
                     onClick={() => setMenuOpen(false)}
-                    className="px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 transition"
+                    className="px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 transition-colors"
                   >
                     {link.name}
                   </a>
@@ -110,7 +109,7 @@ export default function Navbar() {
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => setMenuOpen(false)}
-                  className="mt-2 flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold bg-orange-500 hover:bg-orange-600 text-white transition"
+                  className="mt-2 flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold bg-orange-500 hover:bg-orange-600 text-white transition-colors"
                 >
                   <MessageCircle size={16} />
                   Chat on WhatsApp
