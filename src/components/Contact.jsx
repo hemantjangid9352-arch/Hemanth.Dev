@@ -1,4 +1,4 @@
-import { useState } from "react";
+ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Mail, Send, ArrowUpRight, CheckCircle2, Clock, ShieldCheck, AlertCircle } from "lucide-react";
 import { FaGithub, FaWhatsapp, FaLinkedinIn } from "react-icons/fa";
@@ -105,7 +105,7 @@ export default function Contact() {
                       type="text"
                       name="name"
                       required
-                      placeholder="Rahul Sharma"
+                      placeholder="Hemanth Jangid"
                       className="w-full px-4 py-3 rounded-xl border border-white/10 bg-zinc-900/80 text-white placeholder-zinc-500 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition"
                     />
                   </div>
